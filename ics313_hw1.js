@@ -1,3 +1,4 @@
+
 class selfObject 
 {
     // contructor makes the empty structure hence the [] and null
@@ -40,30 +41,6 @@ class selfObject
         this.assignSlot(name, obj);
         this.makeParent(name);
     }
-    
-    // the evaluate capability 
-    // if primitiveFunc it will run the function
-    // if method it will run the messages
-    // if primitive value will return a copy
-    // if object it will return itself
-    evaluate() 
-    {
-        if (this.primitiveFunc) {
-        return this.value(this); 
-    }
-
-    if (this.messages.length > 0) 
-    {
-        let last = this;
-        for (const msg of this.messages) 
-        {
-            last = this.sendAMessage(msg);
-        }
-      return last;
-    }
-
-    return this.value !== null ? this.copy() : this;
-  }
 
     // BFS strucuture
     // Only runs if the object does not have a slot
@@ -106,13 +83,37 @@ class selfObject
     return target.evaluate();
     }
     // same concept as sendAMessage but with parameters
-    sendAMessageWithParameters(slot, parameterObj) 
+    sendAMessageWithParameters(targetSlot, parameterObj) 
     {
-        const target = this.BFS(slot);
+        const target = this.BFS(targetSlot);
         const invocation = target.copy();
-        invocation.assignParentSlot("parent", this);  
+        invocation.assignParentSlot("parent", this);
         invocation.assignSlot("parameter", parameterObj);
     return invocation.evaluate();
+  }
+  
+    // the evaluate capability 
+    // if primitiveFunc it will run the function
+    // if method it will run the messages
+    // if primitive value will return a copy
+    // if object it will return itself
+    evaluate() 
+    {
+        if (this.primitiveFunc) {
+        return this.value(this); 
+    }
+
+    if (this.messages.length > 0) 
+    {
+        let last = this;
+        for (const msg of this.messages) 
+        {
+            last = this.sendAMessage(msg);
+        }
+      return last;
+    }
+
+    return this.value !== null ? this.copy() : this;
   }
     // Prints the results
     print() 
